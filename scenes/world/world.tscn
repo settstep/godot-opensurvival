@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://swlpdguacbci"]
+
+[ext_resource type="Script" uid="uid://wejngbw2e1kq" path="res://scenes/world/world.gd" id="1_1fp7r"]
+[ext_resource type="PackedScene" uid="uid://cb2wwictew8jk" path="res://scenes/player/player.tscn" id="1_dphjl"]
+[ext_resource type="Script" uid="uid://d7h3esyherqu" path="res://scripts/world/camera_rig.gd" id="2_sl2e5"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_y48lg"]
+size = Vector2(100, 100)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_y48lg"]
+size = Vector3(50, 0.1, 50)
+
+[node name="World" type="Node3D" unique_id=273265570]
+script = ExtResource("1_1fp7r")
+
+[node name="Ground" type="StaticBody3D" parent="." unique_id=275005017]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Ground" unique_id=2048010057]
+mesh = SubResource("PlaneMesh_y48lg")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground" unique_id=894940162]
+shape = SubResource("BoxShape3D_y48lg")
+
+[node name="Player" parent="." unique_id=1287937987 instance=ExtResource("1_dphjl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+
+[node name="CameraRig" type="Node3D" parent="." unique_id=429880481 node_paths=PackedStringArray("target")]
+script = ExtResource("2_sl2e5")
+target = NodePath("../Player")
+
+[node name="Camera3D" type="Camera3D" parent="CameraRig" unique_id=874656445]
+transform = Transform3D(0.47872275, -0.5392984, 0.69280714, 0, 0.78910464, 0.6142588, -0.8779661, -0.29405966, 0.37776235, 11.068908, 10.81395, 6.03547)
+current = true

@@ -32,3 +32,47 @@ Examples:
 - Alien Invasion
 
 Scenarios can be extended without changing game code.
+
+## Versioning
+
+The project follows Semantic Versioning.
+
+Format:
+
+MAJOR.MINOR.PATCH
+
+Example:
+
+0.1.0
+
+
+# Current Prototype Architecture
+
+World
+├── Ground
+├── Player
+└── CameraRig
+    └── Camera3D
+
+## Player
+
+Based on CharacterBody3D.
+
+Responsibilities:
+- movement
+- target position handling
+
+## CameraRig
+
+Responsibilities:
+- follow target entity
+- maintain camera offset
+
+## Input
+
+Current input system:
+
+Left Mouse Button
+→ Raycast
+→ World Position
+→ Player Target Position
