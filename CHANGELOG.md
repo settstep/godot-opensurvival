@@ -22,6 +22,11 @@ All notable changes to this project will be documented in this file.
 - Chunk key generation
 - Chunk transition detection
 - Automatic chunk loading
+- OSM cache infrastructure
+- Chunk cache directory creation
+- Cache hit and miss detection
+- JSON-based chunk metadata storage
+- Chunk bounds generation
 
 ## [0.1.0] - 2026-11-30
 

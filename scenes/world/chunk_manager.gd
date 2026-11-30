@@ -2,6 +2,7 @@ extends Node
 
 const WorldChunk = preload("res://shared/world_chunk.gd")
 const WorldCoordinates = preload("res://shared/world_coordinates.gd")
+const OSMCache = preload("res://shared/osm_cache.gd")
 
 var loaded_chunks: Dictionary = {}
 var current_chunk := Vector2i(-999999, -999999)
@@ -55,9 +56,27 @@ func _ready():
 		10.5678
 	)
 	print("Chunk coordinates: ", coordinates)
+	
+	var bounds = WorldCoordinates.get_chunk_bounds(
+		coordinates.x,
+		coordinates.y
+	)
+	print(bounds)
+	
 	load_chunk(
 		coordinates.x,
 		coordinates.y
+	)
+	
+	OSMCache.ensure_cache_directory()
+
+	OSMCache.save_chunk(
+		"test",
+		"Hello OpenSurvival"
+	)
+
+	print(
+		OSMCache.load_chunk("test")
 	)
 	
 func _process(_delta):
@@ -89,6 +108,7 @@ func load_chunk(chunk_x: int, chunk_y: int):
 		return
 	var chunk = WorldChunk.new(chunk_x, chunk_y)
 	loaded_chunks[key] = chunk
+	OSMCache.ensure_chunk(key)
 	create_chunk_visual(
 		chunk_x,
 		chunk_y
