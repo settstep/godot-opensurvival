@@ -18,7 +18,7 @@ Project setup
 - [x] Camera follow system
 - [x] Mouse-controlled movement
 - [x] Player rotation
-- [ ] Navigation system
+- [x] Navigation system
 - [ ] Terrain system
 
 ## Phase 2

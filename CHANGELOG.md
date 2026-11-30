@@ -7,6 +7,10 @@ All notable changes to this project will be documented in this file.
 ### Added
 
 - Player rotates towards movement direction
+- NavigationRegion3D support
+- NavigationMesh baking
+- NavigationAgent3D pathfinding
+- Obstacle avoidance
 
 ## [0.1.0] - 2026-11-30
 
