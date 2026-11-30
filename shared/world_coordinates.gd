@@ -47,3 +47,19 @@ static func world_to_chunk(
 		chunk_x,
 		chunk_y
 	)
+	
+	
+static func get_chunk_bounds(
+	chunk_x: int,
+	chunk_y: int
+) -> Dictionary:
+
+	var min_lon = chunk_x * CHUNK_SIZE_DEGREES
+	var min_lat = chunk_y * CHUNK_SIZE_DEGREES
+
+	return {
+		"min_lat": min_lat,
+		"max_lat": min_lat + CHUNK_SIZE_DEGREES,
+		"min_lon": min_lon,
+		"max_lon": min_lon + CHUNK_SIZE_DEGREES
+	}
