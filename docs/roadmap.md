@@ -53,7 +53,8 @@ World generation
 - [x] World foundation
 - [x] Chunk coordinate system
 - [x] OSM cache system
-- [ ] OSM import
+- [x] OSM import
+- [ ] OSM parser
 - [ ] Elevation import
 - [ ] Terrain generation
 
