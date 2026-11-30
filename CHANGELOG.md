@@ -1,0 +1,22 @@
+# Changelog
+
+All notable changes to this project will be documented in this file.
+
+## [0.1.0] - 2026-11-30
+
+### Added
+
+- Initial Godot project structure
+- World scene
+- Ground prototype
+- Player prototype
+- Camera system
+- Camera follow rig
+- Mouse-controlled movement
+
+### Documentation
+
+- Project roadmap
+- Architecture documentation
+- Git workflow documentation
+- Localization guidelines

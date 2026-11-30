@@ -4,19 +4,22 @@
 
 Project setup
 
-- [ ] Architecture
-- [ ] Documentation
+- [x] Architecture
+- [x] Documentation
 - [ ] Localization setup
-- [ ] Git workflow
+- [x] Git workflow
 
-## Phase 1
+## Phase 1 - Core Movement
 
-Core movement
-
-- [ ] Camera
-- [ ] Mouse movement
-- [ ] Terrain
-- [ ] Player
+- [x] Initial world scene
+- [x] Ground prototype
+- [x] Player prototype
+- [x] Camera prototype
+- [x] Camera follow system
+- [x] Mouse-controlled movement
+- [ ] Player rotation
+- [ ] Navigation system
+- [ ] Terrain system
 
 ## Phase 2
 
