@@ -3,6 +3,8 @@
 [ext_resource type="Script" uid="uid://wejngbw2e1kq" path="res://scenes/world/world.gd" id="1_1fp7r"]
 [ext_resource type="PackedScene" uid="uid://cb2wwictew8jk" path="res://scenes/player/player.tscn" id="1_dphjl"]
 [ext_resource type="Script" uid="uid://d7h3esyherqu" path="res://scripts/world/camera_rig.gd" id="2_sl2e5"]
+[ext_resource type="Script" uid="uid://bxgq4kx6bprsh" path="res://scenes/world/terrain_manager.gd" id="4_6m72w"]
+[ext_resource type="Script" uid="uid://sis3rptfwh1d" path="res://scenes/world/chunk_manager.gd" id="5_v5dby"]
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_grxi1"]
 vertices = PackedVector3Array(3.5, 0.45, -1.25, 5, 0.45, -1.5, 5, 0.45, -49.5, -49.5, 0.45, -49.5, -49.5, 0.45, 0, 3.5, 0.45, 0, 6.5, 0.45, -1.5, 6.75, 0.45, 0, 49.5, 0.45, 0, 49.5, 0.45, -49.5, 4.5, 2.45, -0.5, 4.5, 2.45, 0.5, 5.5, 2.45, 0.5, 5.5, 2.45, -0.5, 4.75, 0.45, -0.25, 4.75, 0.45, 0.5, 5.5, 0.45, 0.5, 5.5, 0.45, -0.25, 5, 0.45, 49.5, 5, 0.45, 1.75, 3.5, 0.45, 1.5, -49.5, 0.45, 49.5, 6.75, 0.45, 1.25, 6.25, 0.45, 1.75, 49.5, 0.45, 49.5)
@@ -22,6 +24,15 @@ material = SubResource("StandardMaterial3D_1fp7r")
 size = Vector3(2, 2, 2)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_p73og"]
+
+[sub_resource type="PhysicalSkyMaterial" id="PhysicalSkyMaterial_v5dby"]
+
+[sub_resource type="Sky" id="Sky_6m72w"]
+sky_material = SubResource("PhysicalSkyMaterial_v5dby")
+
+[sub_resource type="Environment" id="Environment_y48lg"]
+background_mode = 2
+sky = SubResource("Sky_6m72w")
 
 [node name="World" type="Node3D" unique_id=273265570]
 script = ExtResource("1_1fp7r")
@@ -57,3 +68,16 @@ mesh = SubResource("BoxMesh_y48lg")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/Obstacle" unique_id=1875590635]
 transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 5, 1, 0)
 shape = SubResource("BoxShape3D_p73og")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=851842591]
+environment = SubResource("Environment_y48lg")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1779496354]
+transform = Transform3D(0.70710677, 0.49999997, -0.49999997, 0, 0.70710677, 0.70710677, 0.70710677, -0.49999997, 0.49999997, 0, 0, 0)
+shadow_enabled = true
+
+[node name="TerrainManager" type="Node" parent="." unique_id=858611078]
+script = ExtResource("4_6m72w")
+
+[node name="ChunkManager" type="Node" parent="." unique_id=743058197]
+script = ExtResource("5_v5dby")
