@@ -23,11 +23,12 @@ shape = SubResource("BoxShape3D_y48lg")
 
 [node name="Player" parent="." unique_id=1287937987 instance=ExtResource("1_dphjl")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+move_speed = null
 
 [node name="CameraRig" type="Node3D" parent="." unique_id=429880481 node_paths=PackedStringArray("target")]
 script = ExtResource("2_sl2e5")
 target = NodePath("../Player")
 
 [node name="Camera3D" type="Camera3D" parent="CameraRig" unique_id=874656445]
-transform = Transform3D(0.47872275, -0.5392984, 0.69280714, 0, 0.78910464, 0.6142588, -0.8779661, -0.29405966, 0.37776235, 11.068908, 10.81395, 6.03547)
+transform = Transform3D(0.56787336, -0.41028935, 0.7135703, 0, 0.86691344, 0.49845874, -0.82311594, -0.28306144, 0.49229705, 6.034257, 5.3475194, 3.966888)
 current = true

@@ -61,6 +61,7 @@ Based on CharacterBody3D.
 Responsibilities:
 - movement
 - target position handling
+- rotation towards movement direction
 
 ## CameraRig
 
