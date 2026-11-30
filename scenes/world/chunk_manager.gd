@@ -1,12 +1,87 @@
 extends Node
 
 const WorldChunk = preload("res://shared/world_chunk.gd")
+const WorldCoordinates = preload("res://shared/world_coordinates.gd")
 
 var loaded_chunks: Dictionary = {}
+var current_chunk := Vector2i(-999999, -999999)
+var chunk_nodes: Dictionary = {}
+
+@onready var player = get_tree().get_first_node_in_group("player")
+
+
+func create_chunk_visual(
+	chunk_x: int,
+	chunk_y: int
+):
+	var chunk_node = Node3D.new()
+
+	chunk_node.name = "%s_%s" % [
+		chunk_x,
+		chunk_y
+	]
+
+	var mesh_instance = MeshInstance3D.new()
+
+	var box_mesh = BoxMesh.new()
+
+	box_mesh.size = Vector3(
+		WorldCoordinates.CHUNK_SIZE_METERS,
+		0.1,
+		WorldCoordinates.CHUNK_SIZE_METERS
+	)
+
+	mesh_instance.mesh = box_mesh
+
+	chunk_node.add_child(mesh_instance)
+
+	add_child(chunk_node)
+
+	chunk_node.position = Vector3(
+		chunk_x * WorldCoordinates.CHUNK_SIZE_METERS,
+		-0.05,
+		chunk_y * WorldCoordinates.CHUNK_SIZE_METERS
+	)
+
+	chunk_nodes[chunk_node.name] = chunk_node
+
 
 func _ready():
 	print("ChunkManager initialized")
-	load_chunk(0, 0)
+	player = get_tree().get_first_node_in_group("player")
+	print("Player found: ", player)
+	var coordinates = WorldCoordinates.get_chunk_coordinates(
+		48.1234,
+		10.5678
+	)
+	print("Chunk coordinates: ", coordinates)
+	load_chunk(
+		coordinates.x,
+		coordinates.y
+	)
+	
+func _process(_delta):
+
+	if player == null:
+		return
+
+
+	var new_chunk = WorldCoordinates.world_to_chunk(
+		player.global_position
+	)
+
+
+	if new_chunk != current_chunk:
+		print("Player position: ", player.global_position)
+
+		current_chunk = new_chunk
+
+		print("Entered chunk: ", current_chunk)
+
+		load_chunk(
+			current_chunk.x,
+			current_chunk.y
+		)
 	
 func load_chunk(chunk_x: int, chunk_y: int):
 	var key = "%s_%s" % [chunk_x, chunk_y]
@@ -14,4 +89,8 @@ func load_chunk(chunk_x: int, chunk_y: int):
 		return
 	var chunk = WorldChunk.new(chunk_x, chunk_y)
 	loaded_chunks[key] = chunk
+	create_chunk_visual(
+		chunk_x,
+		chunk_y
+	)
 	print("Loaded chunk: ", key)

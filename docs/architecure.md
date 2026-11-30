@@ -188,3 +188,27 @@ Properties:
 - OSM state
 
 WorldChunks are shared between all game worlds and can be reused from cache.
+
+
+## Chunk Coordinate System
+
+Chunks are identified using geographic coordinates.
+
+A chunk always maps to the same real-world area.
+
+Chunk IDs are calculated from:
+
+- latitude
+- longitude
+
+This guarantees that the same geographic region always uses the same chunk identifier.
+
+## Camera Modes
+
+The camera system supports multiple modes.
+
+Examples:
+
+- Character mode
+- Vehicle mode
+- Aircraft mode

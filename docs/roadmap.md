@@ -51,7 +51,8 @@ Scenario system
 World generation
 
 - [x] World foundation
-- [ ] Chunk coordinate system
+- [x] Chunk coordinate system
+- [ ] OSM cache system
 - [ ] OSM import
 - [ ] Elevation import
 - [ ] Terrain generation
