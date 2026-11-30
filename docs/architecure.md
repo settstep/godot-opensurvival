@@ -77,3 +77,24 @@ Left Mouse Button
 → Raycast
 → World Position
 → Player Target Position
+
+
+## Navigation
+
+The player uses Godot's NavigationAgent3D for pathfinding.
+
+Current setup:
+
+World
+├── NavigationRegion3D
+│   ├── Ground
+│   └── Static Obstacles
+├── Player
+└── CameraRig
+
+Responsibilities:
+
+- NavigationRegion3D defines walkable areas
+- NavigationMesh stores baked navigation polygons
+- NavigationAgent3D calculates movement paths
+- CharacterBody3D performs physical movement
