@@ -17,7 +17,7 @@ Project setup
 - [x] Camera prototype
 - [x] Camera follow system
 - [x] Mouse-controlled movement
-- [ ] Player rotation
+- [x] Player rotation
 - [ ] Navigation system
 - [ ] Terrain system
 

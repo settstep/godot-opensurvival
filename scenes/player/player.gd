@@ -16,6 +16,10 @@ func _physics_process(delta):
 
 	if direction.length() > 0.1:
 		velocity = direction.normalized() * move_speed
+		look_at(
+			global_position + direction,
+			Vector3.UP
+		)
 	else:
 		velocity = Vector3.ZERO
 
