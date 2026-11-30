@@ -27,6 +27,12 @@ All notable changes to this project will be documented in this file.
 - Cache hit and miss detection
 - JSON-based chunk metadata storage
 - Chunk bounds generation
+- OSM provider abstraction
+- Overpass query generation
+- HTTP download support
+- OSM response handling
+- OSM cache persistence
+- Geographic chunk download pipeline
 
 ## [0.1.0] - 2026-11-30
 

@@ -81,3 +81,5 @@ script = ExtResource("4_6m72w")
 
 [node name="ChunkManager" type="Node" parent="." unique_id=743058197]
 script = ExtResource("5_v5dby")
+
+[node name="HTTPRequest" type="HTTPRequest" parent="." unique_id=127266594]

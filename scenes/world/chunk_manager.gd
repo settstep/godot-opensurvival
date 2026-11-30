@@ -7,8 +7,11 @@ const OSMCache = preload("res://shared/osm_cache.gd")
 var loaded_chunks: Dictionary = {}
 var current_chunk := Vector2i(-999999, -999999)
 var chunk_nodes: Dictionary = {}
+var current_download_chunk_key := ""
 
 @onready var player = get_tree().get_first_node_in_group("player")
+@onready var http_request = get_node("/root/World/HTTPRequest")
+
 
 
 func create_chunk_visual(
@@ -79,6 +82,24 @@ func _ready():
 		OSMCache.load_chunk("test")
 	)
 	
+	var query = OSMProvider.build_query(
+		bounds
+	)
+	print(query)
+	
+	var url = OSMProvider.get_request_url(
+		query
+	)
+	print(url)
+	
+	http_request.request_completed.connect(_on_request_completed)
+	current_download_chunk_key = "%s_%s" % [
+		coordinates.x,
+		coordinates.y
+	]
+	var error = http_request.request(url)
+	print("Request error: ", error)
+	
 func _process(_delta):
 
 	if player == null:
@@ -114,3 +135,21 @@ func load_chunk(chunk_x: int, chunk_y: int):
 		chunk_y
 	)
 	print("Loaded chunk: ", key)
+	
+	
+func _on_request_completed(
+	result,
+	response_code,
+	headers,
+	body
+):
+	print("HTTP Result: ", result)
+	print("HTTP Code: ", response_code)
+	var response_text = body.get_string_from_utf8()
+	print(response_text.substr(0, 500))
+	OSMCache.save_chunk(
+		current_download_chunk_key,
+		response_text
+	)
+
+	print("OSM data saved")
