@@ -17,6 +17,11 @@ All notable changes to this project will be documented in this file.
 - ChunkManager
 - WorldChunk data model
 - Initial world architecture
+- Geographic chunk identification
+- WorldCoordinates helper
+- Chunk key generation
+- Chunk transition detection
+- Automatic chunk loading
 
 ## [0.1.0] - 2026-11-30
 
