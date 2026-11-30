@@ -11,6 +11,12 @@ All notable changes to this project will be documented in this file.
 - NavigationMesh baking
 - NavigationAgent3D pathfinding
 - Obstacle avoidance
+- WorldEnvironment and sky system
+- Directional lighting and shadows
+- TerrainManager
+- ChunkManager
+- WorldChunk data model
+- Initial world architecture
 
 ## [0.1.0] - 2026-11-30
 

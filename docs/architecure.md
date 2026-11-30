@@ -45,14 +45,70 @@ Example:
 
 0.1.0
 
+## World Data Strategy
+
+World data is stored in fixed geographic chunks.
+
+Chunks are shared between game saves.
+
+Layers:
+
+1. Raw geographic data
+2. Generated game world
+3. Save game modifications
+
+
+## World Structure
+
+World data is divided into fixed geographic chunks.
+
+A chunk always represents the same real-world area.
+
+Chunks are cached globally and reused across all game worlds.
+
+Layers:
+
+1. Raw OSM data
+2. Processed world data
+3. Save game modifications
+
+
+## World Data Layers
+
+Layer 1
+Raw geographic data
+
+- OpenStreetMap
+- Elevation data
+
+Layer 2
+Generated world data
+
+- Terrain
+- Roads
+- Buildings
+
+Layer 3
+Game state modifications
+
+- Player structures
+- Looted containers
+- Destroyed objects
+
 
 # Current Prototype Architecture
 
 World
-├── Ground
+├── TerrainManager
+├── ChunkManager
+├── NavigationRegion3D
+│   ├── Ground
+│   └── Static Obstacles
 ├── Player
-└── CameraRig
-    └── Camera3D
+├── CameraRig
+│   └── Camera3D
+├── WorldEnvironment
+└── DirectionalLight3D
 
 ## Player
 
@@ -98,3 +154,37 @@ Responsibilities:
 - NavigationMesh stores baked navigation polygons
 - NavigationAgent3D calculates movement paths
 - CharacterBody3D performs physical movement
+
+
+## TerrainManager
+
+Responsibilities:
+
+- terrain generation
+- terrain chunk creation
+- elevation data integration (future)
+- terrain updates
+
+
+## ChunkManager
+
+Responsibilities:
+
+- chunk loading
+- chunk unloading
+- chunk caching
+- geographic chunk lookup
+
+
+## WorldChunk
+
+Represents a fixed geographic region of the world.
+
+Properties:
+
+- chunk coordinates
+- geographic boundaries
+- terrain state
+- OSM state
+
+WorldChunks are shared between all game worlds and can be reused from cache.
