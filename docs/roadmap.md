@@ -54,7 +54,8 @@ World generation
 - [x] Chunk coordinate system
 - [x] OSM cache system
 - [x] OSM import
-- [ ] OSM parser
+- [x] OSM parser
+- [ ] Road extraction
 - [ ] Elevation import
 - [ ] Terrain generation
 

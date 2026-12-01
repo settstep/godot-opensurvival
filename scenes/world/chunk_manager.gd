@@ -3,6 +3,7 @@ extends Node
 const WorldChunk = preload("res://shared/world_chunk.gd")
 const WorldCoordinates = preload("res://shared/world_coordinates.gd")
 const OSMCache = preload("res://shared/osm_cache.gd")
+const OSMParser = preload("res://shared/osm_parser.gd")
 
 var loaded_chunks: Dictionary = {}
 var current_chunk := Vector2i(-999999, -999999)
@@ -51,88 +52,85 @@ func create_chunk_visual(
 
 
 func _ready():
+	http_request.request_completed.connect(
+		_on_request_completed
+	)
 	print("ChunkManager initialized")
 	player = get_tree().get_first_node_in_group("player")
 	print("Player found: ", player)
-	var coordinates = WorldCoordinates.get_chunk_coordinates(
-		48.1234,
-		10.5678
-	)
-	print("Chunk coordinates: ", coordinates)
-	
-	var bounds = WorldCoordinates.get_chunk_bounds(
-		coordinates.x,
-		coordinates.y
-	)
-	print(bounds)
-	
-	load_chunk(
-		coordinates.x,
-		coordinates.y
-	)
 	
 	OSMCache.ensure_cache_directory()
-
-	OSMCache.save_chunk(
-		"test",
-		"Hello OpenSurvival"
+	
+	var chunk = WorldCoordinates.get_chunk_coordinates(
+		WorldCoordinates.DEBUG_LATITUDE,
+		WorldCoordinates.DEBUG_LONGITUDE
 	)
-
-	print(
-		OSMCache.load_chunk("test")
+	load_chunk(
+		chunk.x,
+		chunk.y
 	)
 	
-	var query = OSMProvider.build_query(
-		bounds
-	)
-	print(query)
-	
-	var url = OSMProvider.get_request_url(
-		query
-	)
-	print(url)
-	
-	http_request.request_completed.connect(_on_request_completed)
-	current_download_chunk_key = "%s_%s" % [
-		coordinates.x,
-		coordinates.y
-	]
-	var error = http_request.request(url)
-	print("Request error: ", error)
 	
 func _process(_delta):
-
+	return
 	if player == null:
 		return
-
-
 	var new_chunk = WorldCoordinates.world_to_chunk(
 		player.global_position
 	)
-
-
 	if new_chunk != current_chunk:
 		print("Player position: ", player.global_position)
-
 		current_chunk = new_chunk
-
 		print("Entered chunk: ", current_chunk)
-
 		load_chunk(
 			current_chunk.x,
 			current_chunk.y
 		)
 	
+	
+func request_chunk_data(
+	chunk_key: String,
+	bounds: Dictionary
+):
+	if OSMCache.chunk_exists(chunk_key):
+		print("Using cached OSM data")
+		var data = OSMCache.load_chunk(chunk_key)
+		print(data.substr(0, 200))
+		var parsed = OSMParser.parse_json(data)
+		var analysis = OSMParser.analyze(parsed)
+		print("OSM Analysis:")
+		print(analysis)
+		return
+	else:
+		print("Downloading OSM data")
+		var query = OSMProvider.build_query(bounds)
+		var url = OSMProvider.get_request_url(query)
+		current_download_chunk_key = chunk_key
+		http_request.request(url)
+	
+	
+	
+	
 func load_chunk(chunk_x: int, chunk_y: int):
 	var key = "%s_%s" % [chunk_x, chunk_y]
 	if loaded_chunks.has(key):
 		return
-	var chunk = WorldChunk.new(chunk_x, chunk_y)
+	var chunk = WorldChunk.new(
+		chunk_x,
+		chunk_y
+	)
 	loaded_chunks[key] = chunk
-	OSMCache.ensure_chunk(key)
 	create_chunk_visual(
 		chunk_x,
 		chunk_y
+	)
+	var bounds = WorldCoordinates.get_chunk_bounds(
+		chunk_x,
+		chunk_y
+	)
+	request_chunk_data(
+		key,
+		bounds
 	)
 	print("Loaded chunk: ", key)
 	
@@ -153,3 +151,14 @@ func _on_request_completed(
 	)
 
 	print("OSM data saved")
+	
+	var parsed = OSMParser.parse_json(
+	response_text
+)
+
+	var analysis = OSMParser.analyze(
+		parsed
+	)
+
+	print("OSM Analysis:")
+	print(analysis)

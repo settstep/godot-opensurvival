@@ -3,6 +3,9 @@ class_name WorldCoordinates
 static var CHUNK_SIZE_DEGREES := 0.01
 static var CHUNK_SIZE_METERS := 5.0
 
+const DEBUG_LATITUDE = 47.774857
+const DEBUG_LONGITUDE = 10.603496
+
 
 static func get_chunk_coordinates(
 	latitude: float,
