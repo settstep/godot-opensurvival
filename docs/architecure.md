@@ -212,3 +212,26 @@ Examples:
 - Character mode
 - Vehicle mode
 - Aircraft mode
+
+
+## OSM Data Pipeline
+
+World chunk loading follows this process:
+
+Chunk
+→ Geographic bounds
+→ OSM cache lookup
+
+Cache Hit
+→ Load cached OSM data
+
+Cache Miss
+→ Download OSM data
+→ Store in cache
+→ Parse OSM data
+
+Parsed OSM data currently supports:
+
+- Nodes
+- Ways
+- Relations

@@ -58,25 +58,14 @@ static func load_chunk(
 static func ensure_chunk(
 	chunk_key: String
 ):
-
 	if chunk_exists(chunk_key):
-
 		print("Cache hit: ", chunk_key)
-
 		return
-
-
 	print("Cache miss: ", chunk_key)
-
 	var data = {
 		"chunk_key": chunk_key,
 		"generated": Time.get_datetime_string_from_system(),
 		"status": "placeholder"
 	}
-
-	save_chunk(
-		chunk_key,
-		JSON.stringify(data, "\t")
-	)
 	
 	

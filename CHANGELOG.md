@@ -33,6 +33,13 @@ All notable changes to this project will be documented in this file.
 - OSM response handling
 - OSM cache persistence
 - Geographic chunk download pipeline
+- OSM provider abstraction
+- Overpass API integration
+- OSM chunk download support
+- Persistent OSM cache storage
+- Cache-backed chunk loading
+- OSM JSON parsing
+- OSM node, way and relation analysis
 
 ## [0.1.0] - 2026-11-30
 
