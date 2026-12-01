@@ -9,13 +9,23 @@ static func parse_json(
 	if error != OK:
 		push_error("Failed to parse OSM JSON")
 		return {}
-	return json.data
+	var data = json.data
+	if !data.has("elements"):
+		push_error("OSM response contains no elements array")
+		return {}
+	return data
 
 
 static func analyze(
 	osm_data: Dictionary
 ) -> Dictionary:
-
+	if osm_data.is_empty():
+		return {
+			"nodes": 0,
+			"ways": 0,
+			"relations": 0
+		}
+		
 	var nodes := 0
 	var ways := 0
 	var relations := 0
