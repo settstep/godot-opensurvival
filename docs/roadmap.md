@@ -55,7 +55,9 @@ World generation
 - [x] OSM cache system
 - [x] OSM import
 - [x] OSM parser
-- [ ] Road extraction
+- [x] Road extraction
+- [ ] Road geometry generation
+- [ ] Building extraction
 - [ ] Elevation import
 - [ ] Terrain generation
 

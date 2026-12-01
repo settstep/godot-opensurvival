@@ -40,6 +40,10 @@ All notable changes to this project will be documented in this file.
 - Cache-backed chunk loading
 - OSM JSON parsing
 - OSM node, way and relation analysis
+- OSM highway extraction
+- Highway type classification
+- Road statistics analysis
+
 
 ## [0.1.0] - 2026-11-30
 

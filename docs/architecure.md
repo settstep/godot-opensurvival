@@ -235,3 +235,30 @@ Parsed OSM data currently supports:
 - Nodes
 - Ways
 - Relations
+
+
+## OSM Road Extraction
+
+Road extraction is based on OSM ways containing the
+"highway" tag.
+
+Current pipeline:
+
+OSM Data
+→ Parse JSON
+→ Extract highway ways
+→ Classify road types
+→ Generate statistics
+
+Supported road classifications include:
+
+- motorway
+- trunk
+- primary
+- secondary
+- tertiary
+- residential
+- service
+- track
+- path
+- footway
