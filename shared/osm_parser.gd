@@ -50,3 +50,45 @@ static func analyze(
 		"ways": ways,
 		"relations": relations
 	}
+
+
+static func get_highways(
+	osm_data: Dictionary
+) -> Array:
+	var highways := []
+	var elements = osm_data.get(
+		"elements",
+		[]
+	)
+	for element in elements:
+		if element.get("type") != "way":
+			continue
+		var tags = element.get(
+			"tags",
+			{}
+		)
+		if tags.has("highway"):
+			highways.append(element)
+	return highways
+
+
+static func analyze_highways(
+	osm_data: Dictionary
+) -> Dictionary:
+	var result := {}
+	var highways = get_highways(
+		osm_data
+	)
+	for highway in highways:
+		var tags = highway.get(
+			"tags",
+			{}
+		)
+		var road_type = tags.get(
+			"highway",
+			"unknown"
+		)
+		if !result.has(road_type):
+			result[road_type] = 0
+		result[road_type] += 1
+	return result

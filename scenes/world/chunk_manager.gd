@@ -87,7 +87,32 @@ func _process(_delta):
 			current_chunk.y
 		)
 	
-	
+
+func process_osm_data(
+	osm_text: String
+):
+	var parsed = OSMParser.parse_json(
+		osm_text
+	)
+	var analysis = OSMParser.analyze(
+		parsed
+	)
+	print("OSM Analysis:")
+	print(analysis)
+	var highways = OSMParser.get_highways(
+		parsed
+	)
+	print(
+		"Highways found: ",
+		highways.size()
+	)
+	var road_stats = OSMParser.analyze_highways(
+		parsed
+	)
+	print("Road types:")
+	print(road_stats)
+
+
 func request_chunk_data(
 	chunk_key: String,
 	bounds: Dictionary
@@ -100,10 +125,7 @@ func request_chunk_data(
 			"Loaded cached OSM data: ",
 			chunk_key
 		)
-		var parsed = OSMParser.parse_json(data)
-		var analysis = OSMParser.analyze(parsed)
-		print("OSM Analysis:")
-		print(analysis)
+		process_osm_data(data)
 		return
 	else:
 		print("Downloading OSM data")
@@ -139,6 +161,7 @@ func load_chunk(chunk_x: int, chunk_y: int):
 	print("Loaded chunk: ", key)
 	
 	
+	
 func _on_request_completed(
 	result,
 	response_code,
@@ -157,16 +180,7 @@ func _on_request_completed(
 		current_download_chunk_key,
 		response_text
 	)
-
 	print("Downloaded and cached OSM data: ", current_download_chunk_key)
-	
-	var parsed = OSMParser.parse_json(
-	response_text
-)
-
-	var analysis = OSMParser.analyze(
-		parsed
+	process_osm_data(
+		response_text
 	)
-
-	print("OSM Analysis:")
-	print(analysis)
