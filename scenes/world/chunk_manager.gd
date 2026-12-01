@@ -57,7 +57,7 @@ func _ready():
 	)
 	print("ChunkManager initialized")
 	player = get_tree().get_first_node_in_group("player")
-	print("Player found: ", player)
+	#print("Player found: ", player)
 	
 	OSMCache.ensure_cache_directory()
 	
@@ -79,7 +79,7 @@ func _process(_delta):
 		player.global_position
 	)
 	if new_chunk != current_chunk:
-		print("Player position: ", player.global_position)
+		#print("Player position: ", player.global_position)
 		current_chunk = new_chunk
 		print("Entered chunk: ", current_chunk)
 		load_chunk(
@@ -95,7 +95,11 @@ func request_chunk_data(
 	if OSMCache.chunk_exists(chunk_key):
 		print("Using cached OSM data")
 		var data = OSMCache.load_chunk(chunk_key)
-		print(data.substr(0, 200))
+		#print(data.substr(0, 200))
+		print(
+			"Loaded cached OSM data: ",
+			chunk_key
+		)
 		var parsed = OSMParser.parse_json(data)
 		var analysis = OSMParser.analyze(parsed)
 		print("OSM Analysis:")
@@ -144,13 +148,17 @@ func _on_request_completed(
 	print("HTTP Result: ", result)
 	print("HTTP Code: ", response_code)
 	var response_text = body.get_string_from_utf8()
-	print(response_text.substr(0, 500))
+	#print(response_text.substr(0, 500))
+	print(
+		"Downloaded OSM bytes: ",
+		response_text.length()
+	)
 	OSMCache.save_chunk(
 		current_download_chunk_key,
 		response_text
 	)
 
-	print("OSM data saved")
+	print("Downloaded and cached OSM data: ", current_download_chunk_key)
 	
 	var parsed = OSMParser.parse_json(
 	response_text
