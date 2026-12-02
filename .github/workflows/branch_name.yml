@@ -12,7 +12,7 @@ jobs:
         run: |
           BRANCH="${{ github.head_ref }}"
 
-          if [[ ! "$BRANCH" =~ ^(feat|fix|chore|docs)-[a-z0-9_-]+$ ]]; then
+          if [[ ! "$BRANCH" =~ ^(feature|fix|chore|docs)/[a-z0-9_-]+$ ]]; then
             echo "Invalid branch name: $BRANCH"
             exit 1
           fi
