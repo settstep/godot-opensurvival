@@ -262,3 +262,22 @@ Supported road classifications include:
 - track
 - path
 - footway
+
+## Road Geometry Pipeline
+
+Road geometry is generated from OSM highways.
+
+Pipeline:
+
+OSM Data
+→ Parse JSON
+→ Build node index
+→ Extract highways
+→ Resolve node references
+→ Generate ordered geographic point lists
+
+Road geometry stores:
+
+- road identifier
+- road type
+- ordered geographic coordinates

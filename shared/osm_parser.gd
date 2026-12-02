@@ -92,3 +92,61 @@ static func analyze_highways(
 			result[road_type] = 0
 		result[road_type] += 1
 	return result
+
+
+static func build_node_index(
+	osm_data: Dictionary
+) -> Dictionary:
+	var index := {}
+	var elements = osm_data.get(
+		"elements",
+		[]
+	)
+	for element in elements:
+		if element.get("type") != "node":
+			continue
+		index[element["id"]] = element
+	return index
+	
+	
+static func get_first_highway(
+	osm_data: Dictionary
+) -> Dictionary:
+	var highways = get_highways(
+		osm_data
+	)
+	if highways.is_empty():
+		return {}
+	return highways[0]
+
+
+static func get_road_geometry(
+	highway: Dictionary,
+	node_index: Dictionary
+) -> Dictionary:
+	var geometry := []
+	var node_ids = highway.get(
+		"nodes",
+		[]
+	)
+	for node_id in node_ids:
+		if !node_index.has(node_id):
+			continue
+		var node = node_index[node_id]
+		geometry.append(
+			Vector2(
+				node["lon"],
+				node["lat"]
+			)
+		)
+	return {
+		"id": highway.get("id"),
+		"road_type": highway.get(
+			"tags",
+			{}
+		).get(
+			"highway",
+			"unknown"
+		),
+		"points": geometry
+	}
