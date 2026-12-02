@@ -45,7 +45,7 @@ script = ExtResource("2_sl2e5")
 target = NodePath("../Player")
 
 [node name="Camera3D" type="Camera3D" parent="CameraRig" unique_id=874656445]
-transform = Transform3D(0.56787336, -0.41028935, 0.7135703, 0, 0.86691344, 0.49845874, -0.82311594, -0.28306144, 0.49229705, 6.034257, 5.3475194, 3.966888)
+transform = Transform3D(0.61362594, -0.51434976, 0.599089, 0, 0.75872767, 0.651408, -0.7895969, -0.39972082, 0.46557495, 13.113022, 15.078234, 10.828125)
 current = true
 
 [node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=403044396]

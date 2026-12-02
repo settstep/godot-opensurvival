@@ -66,3 +66,21 @@ static func get_chunk_bounds(
 		"min_lon": min_lon,
 		"max_lon": min_lon + CHUNK_SIZE_DEGREES
 	}
+
+
+
+static func latlon_to_world(
+	lat: float,
+	lon: float
+) -> Vector3:
+	var x = (
+		lon - DEBUG_LONGITUDE
+	) * 100000.0
+	var z = (
+		lat - DEBUG_LATITUDE
+	) * 100000.0
+	return Vector3(
+		x,
+		0.1,
+		z
+	)

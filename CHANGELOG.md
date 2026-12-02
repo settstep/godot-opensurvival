@@ -47,6 +47,9 @@ All notable changes to this project will be documented in this file.
 - Highway node resolution
 - Road geometry extraction
 - Geographic point generation from OSM highways
+- OSM road visualization
+- Debug rendering of extracted road geometry
+- Chunk-based road network display
 
 ## [0.1.0] - 2026-11-30
 

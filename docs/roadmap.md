@@ -57,7 +57,7 @@ World generation
 - [x] OSM parser
 - [x] Road extraction
 - [x] Road geometry generation
-- [ ] Road visualization
+- [x] Road visualization
 - [ ] Building extraction
 - [ ] Elevation import
 - [ ] Terrain generation

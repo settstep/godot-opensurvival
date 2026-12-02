@@ -281,3 +281,20 @@ Road geometry stores:
 - road identifier
 - road type
 - ordered geographic coordinates
+
+
+
+## Road Visualization
+
+Extracted road geometry can be visualized directly inside the game world.
+
+Pipeline:
+
+OSM Data
+→ Parse JSON
+→ Extract highways
+→ Build road geometry
+→ Convert geographic coordinates
+→ Render road lines
+
+Current implementation uses debug line rendering for development and validation purposes.
