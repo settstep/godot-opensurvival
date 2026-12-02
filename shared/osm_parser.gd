@@ -52,6 +52,68 @@ static func analyze(
 	}
 
 
+
+
+##
+# Builds building geometry from an OSM building way.
+#
+# Resolves node references into geographic coordinates.
+#
+static func get_building_geometry(
+	building: Dictionary,
+	node_index: Dictionary
+) -> Dictionary:
+	var geometry := []
+	var node_ids = building.get(
+		"nodes",
+		[]
+	)
+	for node_id in node_ids:
+		if !node_index.has(node_id):
+			continue
+		var node = node_index[node_id]
+		geometry.append(
+			Vector2(
+				node["lon"],
+				node["lat"]
+			)
+		)
+	return {
+		"id": building.get("id"),
+		"points": geometry
+	}
+
+
+
+
+
+##
+# Returns all OSM ways tagged as buildings.
+#
+# Used for building extraction and visualization.
+#
+static func get_buildings(
+	osm_data: Dictionary
+) -> Array:
+	var buildings := []
+	var elements = osm_data.get(
+		"elements",
+		[]
+	)
+	for element in elements:
+		if element.get("type") != "way":
+			continue
+		var tags = element.get(
+			"tags",
+			{}
+		)
+		if tags.has("building"):
+			buildings.append(element)
+	return buildings
+
+
+
+
 static func get_highways(
 	osm_data: Dictionary
 ) -> Array:

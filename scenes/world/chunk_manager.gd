@@ -120,6 +120,24 @@ func process_osm_data(
 			node_index
 		)
 		visualize_road(geometry)
+		
+	var buildings = OSMParser.get_buildings(
+		parsed
+	)
+	print(
+		"Buildings found: ",
+		buildings.size()
+	)
+	if !buildings.is_empty():
+		for building in buildings:
+			var geometry = OSMParser.get_building_geometry(
+				building,
+				node_index
+			)
+			visualize_building(geometry)
+
+
+
 
 
 func request_chunk_data(
@@ -196,17 +214,41 @@ func _on_request_completed(
 
 
 
+
+##
+# Draws a building outline for debugging.
+#
+func visualize_building(
+	building_geometry: Dictionary
+):
+	var points = building_geometry["points"]
+	if points.size() < 2:
+		return
+	var mesh_instance = MeshInstance3D.new()
+	var immediate_mesh = ImmediateMesh.new()
+	mesh_instance.mesh = immediate_mesh
+	immediate_mesh.surface_begin(
+		Mesh.PRIMITIVE_LINE_STRIP
+	)
+	for point in points:
+		var world_pos = WorldCoordinates.latlon_to_world(
+			point.y,
+			point.x
+		)
+		immediate_mesh.surface_add_vertex(
+			world_pos
+		)
+	immediate_mesh.surface_end()
+	add_child(mesh_instance)
+
+
+
 func visualize_road(
 	road_geometry: Dictionary
 ):
 	var points = road_geometry["points"]
 	if points.size() < 2:
 		return
-	print(
-		"Visualizing road with ",
-		points.size(),
-		" points"
-	)
 	var mesh_instance = MeshInstance3D.new()
 	var immediate_mesh = ImmediateMesh.new()
 	mesh_instance.mesh = immediate_mesh

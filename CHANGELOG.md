@@ -50,6 +50,9 @@ All notable changes to this project will be documented in this file.
 - OSM road visualization
 - Debug rendering of extracted road geometry
 - Chunk-based road network display
+- Road geometry visualization
+- Building outline visualization
+- OSM world debug rendering
 
 ## [0.1.0] - 2026-11-30
 
