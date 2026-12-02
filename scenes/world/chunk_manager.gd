@@ -110,41 +110,16 @@ func process_osm_data(
 		"Highways found: ",
 		highways.size()
 	)
-	var road_stats = OSMParser.analyze_highways(
-		parsed
-	)
-	print("Road types:")
-	print(road_stats)
+
 	var node_index = OSMParser.build_node_index(
 		parsed
 	)
-	print(
-		"Indexed nodes: ",
-		node_index.size()
-	)
-	var highway = OSMParser.get_first_highway(
-		parsed
-	)
-	print(
-		"First highway id: ",
-		highway.get("id")
-	)
-	print(
-		"Node references: ",
-		highway.get("nodes", []).size()
-	)
-	var geometry = OSMParser.get_road_geometry(
-		highway,
-		node_index
-	)
-	print(
-		"Road type: ",
-		geometry["road_type"]
-	)
-	print(
-		"Road geometry points: ",
-		geometry["points"].size()
-	)
+	for highway in highways:
+		var geometry = OSMParser.get_road_geometry(
+			highway,
+			node_index
+		)
+		visualize_road(geometry)
 
 
 func request_chunk_data(
@@ -218,3 +193,33 @@ func _on_request_completed(
 	process_osm_data(
 		response_text
 	)
+
+
+
+func visualize_road(
+	road_geometry: Dictionary
+):
+	var points = road_geometry["points"]
+	if points.size() < 2:
+		return
+	print(
+		"Visualizing road with ",
+		points.size(),
+		" points"
+	)
+	var mesh_instance = MeshInstance3D.new()
+	var immediate_mesh = ImmediateMesh.new()
+	mesh_instance.mesh = immediate_mesh
+	immediate_mesh.surface_begin(
+		Mesh.PRIMITIVE_LINE_STRIP
+	)
+	for point in points:
+		var world_pos = WorldCoordinates.latlon_to_world(
+			point.y,
+			point.x
+		)
+		immediate_mesh.surface_add_vertex(
+			world_pos
+		)
+	immediate_mesh.surface_end()
+	add_child(mesh_instance)
