@@ -94,6 +94,18 @@ static func analyze_highways(
 	return result
 
 
+##
+# Builds a lookup table for all OSM nodes.
+#
+# Key:
+#   Node ID
+#
+# Value:
+#   Complete OSM node dictionary
+#
+# Example:
+#   node_index[12345]
+#
 static func build_node_index(
 	osm_data: Dictionary
 ) -> Dictionary:
@@ -118,6 +130,47 @@ static func get_first_highway(
 	if highways.is_empty():
 		return {}
 	return highways[0]
+
+
+
+
+##
+# Returns the highway that contains the node
+# closest to the specified latitude/longitude.
+#
+# Used for road visualization debugging.
+#
+static func get_nearest_highway(
+	osm_data: Dictionary,
+	node_index: Dictionary,
+	latitude: float,
+	longitude: float
+) -> Dictionary:
+	var closest_highway := {}
+	var closest_distance := INF
+	for highway in get_highways(osm_data):
+		var node_ids = highway.get("nodes", [])
+		for node_id in node_ids:
+			if !node_index.has(node_id):
+				continue
+			var node = node_index[node_id]
+			var lat = node["lat"]
+			var lon = node["lon"]
+			var distance = Vector2(
+				longitude,
+				latitude
+			).distance_to(
+				Vector2(
+					lon,
+					lat
+				)
+			)
+			if distance < closest_distance:
+				closest_distance = distance
+				closest_highway = highway
+	return closest_highway
+
+
 
 
 static func get_road_geometry(
