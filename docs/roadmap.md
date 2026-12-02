@@ -58,7 +58,8 @@ World generation
 - [x] Road extraction
 - [x] Road geometry generation
 - [x] Road visualization
-- [ ] Building extraction
+- [x] Building extraction
+- [x] Building visualization
 - [ ] Elevation import
 - [ ] Terrain generation
 
