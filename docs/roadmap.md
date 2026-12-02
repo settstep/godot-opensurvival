@@ -60,6 +60,8 @@ World generation
 - [x] Road visualization
 - [x] Building extraction
 - [x] Building visualization
+- [x] World coordinate system
+- [ ] Building generation
 - [ ] Elevation import
 - [ ] Terrain generation
 

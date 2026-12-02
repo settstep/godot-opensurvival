@@ -4,6 +4,7 @@ const WorldChunk = preload("res://shared/world_chunk.gd")
 const WorldCoordinates = preload("res://shared/world_coordinates.gd")
 const OSMCache = preload("res://shared/osm_cache.gd")
 const OSMParser = preload("res://shared/osm_parser.gd")
+const WorldOrigin = preload("res://shared/world_origin.gd")
 
 var loaded_chunks: Dictionary = {}
 var current_chunk := Vector2i(-999999, -999999)
@@ -65,6 +66,16 @@ func _ready():
 		WorldCoordinates.DEBUG_LATITUDE,
 		WorldCoordinates.DEBUG_LONGITUDE
 	)
+	
+	WorldOrigin.latitude = WorldCoordinates.DEBUG_LATITUDE
+	WorldOrigin.longitude = WorldCoordinates.DEBUG_LONGITUDE
+
+	print(
+		"World Origin: ",
+		WorldOrigin.latitude,
+		", ",
+		WorldOrigin.longitude
+	)
 	load_chunk(
 		chunk.x,
 		chunk.y
@@ -87,6 +98,10 @@ func _process(_delta):
 			current_chunk.y
 		)
 	
+
+
+
+
 
 
 
