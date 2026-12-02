@@ -298,3 +298,15 @@ OSM Data
 → Render road lines
 
 Current implementation uses debug line rendering for development and validation purposes.
+
+## World Coordinate System
+
+Geographic coordinates are converted into local world coordinates relative to a configurable world origin.
+
+Pipeline:
+
+Latitude / Longitude
+→ World Origin Offset
+→ Local World Position
+
+This allows OSM data to be rendered around a local origin while preserving geographic relationships.

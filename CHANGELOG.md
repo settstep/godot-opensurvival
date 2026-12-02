@@ -53,6 +53,11 @@ All notable changes to this project will be documented in this file.
 - Road geometry visualization
 - Building outline visualization
 - OSM world debug rendering
+- World origin system
+- Geographic to world coordinate conversion
+- OSM road visualization
+- OSM building visualization
+- Debug world rendering
 
 ## [0.1.0] - 2026-11-30
 

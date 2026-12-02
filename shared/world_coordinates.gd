@@ -69,18 +69,37 @@ static func get_chunk_bounds(
 
 
 
+##
+# Converts geographic coordinates into
+# local world coordinates relative to
+# the current world origin.
+#
 static func latlon_to_world(
 	lat: float,
 	lon: float
 ) -> Vector3:
-	var x = (
-		lon - DEBUG_LONGITUDE
-	) * 100000.0
-	var z = (
-		lat - DEBUG_LATITUDE
-	) * 100000.0
+	var x = (lon - WorldOrigin.longitude) * 100000.0
+	var z = -(lat - WorldOrigin.latitude) * 100000.0
 	return Vector3(
 		x,
 		0.1,
 		z
+	)
+
+
+
+
+
+##
+# Converts a world position back into
+# geographic coordinates.
+#
+static func world_to_latlon(
+	position: Vector3
+) -> Vector2:
+	var lon = position.x / 100000.0 + WorldOrigin.longitude
+	var lat = -position.z / 100000.0 + WorldOrigin.latitude
+	return Vector2(
+		lon,
+		lat
 	)
