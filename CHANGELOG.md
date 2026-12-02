@@ -43,7 +43,10 @@ All notable changes to this project will be documented in this file.
 - OSM highway extraction
 - Highway type classification
 - Road statistics analysis
-
+- OSM node indexing
+- Highway node resolution
+- Road geometry extraction
+- Geographic point generation from OSM highways
 
 ## [0.1.0] - 2026-11-30
 

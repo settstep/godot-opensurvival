@@ -53,10 +53,11 @@ World generation
 - [x] World foundation
 - [x] Chunk coordinate system
 - [x] OSM cache system
-- [x] OSM import
+- [x] OSM download
 - [x] OSM parser
 - [x] Road extraction
-- [ ] Road geometry generation
+- [x] Road geometry generation
+- [ ] Road visualization
 - [ ] Building extraction
 - [ ] Elevation import
 - [ ] Terrain generation

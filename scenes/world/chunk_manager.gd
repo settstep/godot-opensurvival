@@ -88,6 +88,10 @@ func _process(_delta):
 		)
 	
 
+
+
+
+
 func process_osm_data(
 	osm_text: String
 ):
@@ -111,6 +115,36 @@ func process_osm_data(
 	)
 	print("Road types:")
 	print(road_stats)
+	var node_index = OSMParser.build_node_index(
+		parsed
+	)
+	print(
+		"Indexed nodes: ",
+		node_index.size()
+	)
+	var highway = OSMParser.get_first_highway(
+		parsed
+	)
+	print(
+		"First highway id: ",
+		highway.get("id")
+	)
+	print(
+		"Node references: ",
+		highway.get("nodes", []).size()
+	)
+	var geometry = OSMParser.get_road_geometry(
+		highway,
+		node_index
+	)
+	print(
+		"Road type: ",
+		geometry["road_type"]
+	)
+	print(
+		"Road geometry points: ",
+		geometry["points"].size()
+	)
 
 
 func request_chunk_data(
