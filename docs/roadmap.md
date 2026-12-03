@@ -61,9 +61,13 @@ World generation
 - [x] Building extraction
 - [x] Building visualization
 - [x] World coordinate system
-- [ ] Building generation
-- [ ] Elevation import
+- [x] Building extraction
+- [x] Building generation
+- [x] World scale validation
+- [ ] Building editor
+- [ ] Building interiors
 - [ ] Terrain generation
+- [ ] Elevation integration
 
 ## Phase 6
 

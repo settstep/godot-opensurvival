@@ -58,6 +58,14 @@ All notable changes to this project will be documented in this file.
 - OSM road visualization
 - OSM building visualization
 - Debug world rendering
+- World origin based coordinate system
+- OSM building extrusion
+- Building height analysis
+- Building type analysis
+- Debug door and window generation
+- Ego camera
+- Distance measurement tool
+
 
 ## [0.1.0] - 2026-11-30
 

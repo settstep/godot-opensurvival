@@ -11,8 +11,60 @@ var current_chunk := Vector2i(-999999, -999999)
 var chunk_nodes: Dictionary = {}
 var current_download_chunk_key := ""
 
+# for distance measuring in debug mode (ENABLE_DEBUG is TRUE)
+var measure_start : Vector3
+var measure_end : Vector3
+var waiting_for_second_point := false
+
 @onready var player = get_tree().get_first_node_in_group("player")
 @onready var http_request = get_node("/root/World/HTTPRequest")
+
+
+
+##
+# Adds simple debug windows and doors
+# to a generated building.
+#
+func add_building_details(
+	building_node: Node3D,
+	building_geometry: Dictionary,
+	height: float
+):
+	var points = building_geometry["points"]
+	if points.size() < 2:
+		return
+	# get first wall
+	var wall_start = WorldCoordinates.latlon_to_world(points[0].y, points[0].x)
+	var wall_end = WorldCoordinates.latlon_to_world(points[1].y, points[1].x)
+	# get wall center
+	var wall_center = (wall_start + wall_end) * 0.5
+	# doors
+	# create door
+	var door = MeshInstance3D.new()
+	var door_mesh = BoxMesh.new()
+	door_mesh.size = Vector3(1.0, 2.1, 0.1)
+	door.mesh = door_mesh
+	# set door color
+	var door_material = StandardMaterial3D.new()
+	door_material.albedo_color = Color.RED
+	door.set_surface_override_material(0, door_material)
+	# set door position
+	door.global_position  = wall_center + Vector3(0, 1.05, 0)
+	building_node.add_child(door)
+	print("Door size: ", door_mesh.size)
+	# windows
+	for i in range(1):
+		var window = MeshInstance3D.new()
+		var window_mesh = BoxMesh.new()
+		window_mesh.size = Vector3(1.2, 1.2, 0.05)
+		window.mesh = window_mesh
+		# window color
+		var window_material = StandardMaterial3D.new()
+		window_material.albedo_color = Color.GREEN
+		# window position
+		window.global_position  = wall_start.lerp(wall_end, 0.25) + Vector3(0, 3, 0)
+		building_node.add_child(window)
+		print("Window size: ", window_mesh.size)
 
 
 
@@ -50,6 +102,25 @@ func create_chunk_visual(
 	)
 
 	chunk_nodes[chunk_node.name] = chunk_node
+
+
+
+##
+# Creates a visual debug measurement.
+#
+func create_measurement():
+	var distance = measure_start.distance_to(measure_end)
+	print("Distance: ", distance, " meters")
+	var mesh_instance = MeshInstance3D.new()
+	var mesh = ImmediateMesh.new()
+	mesh.surface_begin(Mesh.PRIMITIVE_LINES)
+	mesh.surface_add_vertex(measure_start)
+	mesh.surface_add_vertex(measure_end)
+	mesh.surface_end()
+	mesh_instance.mesh = mesh
+	add_child(mesh_instance)
+	var midpoint = (measure_start + measure_end) * 0.5
+	print("Measurement midpoint: ", midpoint)
 
 
 func _ready():
@@ -143,13 +214,45 @@ func process_osm_data(
 		"Buildings found: ",
 		buildings.size()
 	)
+	
+	var building_stats = OSMParser.analyze_building_heights(
+			buildings
+		)
+	print("Building height stats:")
+	print(building_stats)
+	
+	var building_types = OSMParser.analyze_building_types(buildings)
+	print("Building types:")
+	print(building_types)
+	
 	if !buildings.is_empty():
+		#var building1 = buildings[0]
+		#var geometry1 = OSMParser.get_building_geometry(
+			#building1,
+			#node_index
+		#)
+		#var height = OSMParser.get_building_height(
+			#building1
+		#)
+		#visualize_building_volume(
+			#geometry1,
+			#height
+		#)
 		for building in buildings:
 			var geometry = OSMParser.get_building_geometry(
 				building,
 				node_index
 			)
 			visualize_building(geometry)
+			var height = OSMParser.get_building_height(
+				building
+			)
+			if DebugConfig.SHOW_BUILDING_MESHES:
+				visualize_building_mesh(
+					geometry,
+					height
+				)
+				
 
 
 
@@ -254,6 +357,107 @@ func visualize_building(
 			world_pos
 		)
 	immediate_mesh.surface_end()
+	add_child(mesh_instance)
+
+
+
+##
+# Creates a simple extruded building mesh
+# from the building footprint.
+#
+func visualize_building_mesh(
+	building_geometry: Dictionary,
+	height: float
+):
+	var points = building_geometry["points"]
+	if points.size() < 3:
+		return
+	var mesh_instance = MeshInstance3D.new()
+	var surface_tool = SurfaceTool.new()
+	surface_tool.begin(Mesh.PRIMITIVE_TRIANGLES)
+
+	# Debug Ausgabe
+	#print("Building points: ", points.size())
+	#print("First point: ", points[0])
+	#print("Last point: ",points[points.size()-1])
+	# Wände erzeugen
+	for i in range(points.size() - 1):
+		var p1 = WorldCoordinates.latlon_to_world(
+			points[i].y,
+			points[i].x
+		)
+		var p2 = WorldCoordinates.latlon_to_world(
+			points[i + 1].y,
+			points[i + 1].x
+		)
+		var p1_top = p1 + Vector3.UP * height
+		var p2_top = p2 + Vector3.UP * height
+		# Erstes Dreieck
+		surface_tool.add_vertex(p1)
+		surface_tool.add_vertex(p2)
+		surface_tool.add_vertex(p1_top)
+		# Zweites Dreieck
+		surface_tool.add_vertex(p1_top)
+		surface_tool.add_vertex(p2)
+		surface_tool.add_vertex(p2_top)
+		
+	# Polygon schließen
+	var first = WorldCoordinates.latlon_to_world(
+		points[0].y,
+		points[0].x
+	)
+	var last = WorldCoordinates.latlon_to_world(
+		points[points.size() - 1].y,
+		points[points.size() - 1].x
+	)
+	var first_top = first + Vector3.UP * height
+	var last_top = last + Vector3.UP * height
+	surface_tool.add_vertex(last)
+	surface_tool.add_vertex(first)
+	surface_tool.add_vertex(last_top)
+	surface_tool.add_vertex(last_top)
+	surface_tool.add_vertex(first)
+	surface_tool.add_vertex(first_top)
+	surface_tool.generate_normals()
+	mesh_instance.mesh = surface_tool.commit()
+	add_child(mesh_instance)
+	add_building_details(mesh_instance, building_geometry, height)
+
+
+
+
+##
+# Creates a simple debug building.
+#
+func visualize_building_volume(
+	building_geometry: Dictionary,
+	height: float
+):
+	var center = OSMParser.get_building_center(
+			building_geometry
+		)
+	var world_pos = WorldCoordinates.latlon_to_world(
+			center.y,
+			center.x
+		)
+	var mesh_instance = MeshInstance3D.new()
+	var box_mesh = BoxMesh.new()
+	var bounds = OSMParser.get_building_bounds(
+		building_geometry
+	)
+	var width = (bounds["max_x"] - bounds["min_x"]) * 100000.0
+	var depth = (bounds["max_y"] - bounds["min_y"]) * 100000.0
+	box_mesh.size = Vector3(
+		width,
+		height,
+		depth
+	)
+	mesh_instance.mesh = box_mesh
+	mesh_instance.position = world_pos + Vector3(
+			0,
+			height * 0.5,
+			0
+		)
 	add_child(mesh_instance)
 
 

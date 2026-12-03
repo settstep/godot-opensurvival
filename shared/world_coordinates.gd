@@ -78,8 +78,10 @@ static func latlon_to_world(
 	lat: float,
 	lon: float
 ) -> Vector3:
-	var x = (lon - WorldOrigin.longitude) * 100000.0
-	var z = -(lat - WorldOrigin.latitude) * 100000.0
+	var meters_per_lat = 111000.0
+	var meters_per_lon = 111000.0 * cos(deg_to_rad(WorldOrigin.latitude))
+	var x = (lon - WorldOrigin.longitude) * meters_per_lon
+	var z = -(lat - WorldOrigin.latitude) * meters_per_lat
 	return Vector3(
 		x,
 		0.1,
