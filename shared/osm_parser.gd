@@ -53,6 +53,95 @@ static func analyze(
 
 
 
+##
+# Collects building height statistics.
+#
+static func analyze_building_heights(
+	buildings: Array
+) -> Dictionary:
+	var explicit_height := 0
+	var explicit_levels := 0
+	var default_height := 0
+	for building in buildings:
+		var tags = building.get(
+			"tags",
+			{}
+		)
+		if tags.has("height"):
+			explicit_height += 1
+		elif tags.has("building:levels"):
+			explicit_levels += 1
+		else:
+			default_height += 1
+	return {
+		"height": explicit_height,
+		"levels": explicit_levels,
+		"default": default_height
+	}
+
+
+
+
+##
+# Counts building types found in OSM data.
+#
+static func analyze_building_types(
+	buildings: Array
+) -> Dictionary:
+	var result := {}
+	for building in buildings:
+		var tags = building.get("tags", {})
+		var building_type = tags.get("building", "unknown")
+		if !result.has(building_type):
+			result[building_type] = 0
+		result[building_type] += 1
+	return result
+
+
+
+
+##
+# Calculates the footprint bounds
+# of a building.
+#
+static func get_building_bounds(
+	building_geometry: Dictionary
+) -> Dictionary:
+	var min_x = INF
+	var max_x = -INF
+	var min_y = INF
+	var max_y = -INF
+	for point in building_geometry["points"]:
+		min_x = min(min_x, point.x)
+		max_x = max(max_x, point.x)
+		min_y = min(min_y, point.y)
+		max_y = max(max_y, point.y)
+	return {
+		"min_x": min_x,
+		"max_x": max_x,
+		"min_y": min_y,
+		"max_y": max_y
+	}
+
+##
+# Calculates the center point
+# of a building footprint.
+#
+static func get_building_center(
+	building_geometry: Dictionary
+) -> Vector2:
+	var points = building_geometry["points"]
+	var center = Vector2.ZERO
+	for point in points:
+		center += point
+	return center / points.size()
+
+
+
+
+
+
+
 
 ##
 # Builds building geometry from an OSM building way.
@@ -84,7 +173,28 @@ static func get_building_geometry(
 	}
 
 
-
+##
+# Returns a building height in meters.
+#
+# Uses OSM tags when available.
+# Falls back to a default value.
+#
+static func get_building_height(
+	building: Dictionary
+) -> float:
+	var tags = building.get("tags", {})
+	if tags.has("height"):
+		return float(tags["height"])
+	if tags.has("building:levels"):
+		return float(tags["building:levels"]) * 3.0
+	var building_type = tags.get("building", "yes")
+	match building_type:
+		"garage": return 3.0
+		"garages": return 3.0
+		"roof": return 2.5
+		"barn": return 8.0
+		"apartments": return 12.0
+		_: return 8.0
 
 
 ##

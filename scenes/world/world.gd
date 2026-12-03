@@ -2,26 +2,82 @@ extends Node3D
 
 @onready var player = $Player
 
-func _unhandled_input(event):
+@onready var camera_debug = $CameraDebug
+@onready var camera_ego = $CameraEgo
 
+var measure_start : Vector3
+var measure_end : Vector3
+var waiting_for_second_point := false
+
+
+func _ready() -> void:
+	camera_debug.current = false
+	camera_ego.current = false
+	if DebugConfig.USE_EGO_CAMERA:
+		camera_ego.current = true
+	else:
+		camera_debug.current = true
+
+func _unhandled_input(event):
+	if event is InputEventKey:
+		if event.pressed:
+			if event.keycode == KEY_F1:
+				Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+				camera_debug.global_position = camera_ego.global_position
+				camera_debug.global_rotation = camera_ego.global_rotation
+				camera_debug.current = true
+				camera_ego.current = false
+				print("Debug camera enabled")
+			elif event.keycode == KEY_F2:
+				Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+				camera_ego.global_position = camera_debug.global_position
+				camera_ego.global_rotation = camera_debug.global_rotation
+				camera_debug.current = false
+				camera_ego.current = true
+				print("Ego camera enabled")
 	if event is InputEventMouseButton:
 		if event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
-
 			var camera = get_viewport().get_camera_3d()
-
 			var mouse_position = get_viewport().get_mouse_position()
-
 			var ray_origin = camera.project_ray_origin(mouse_position)
 			var ray_direction = camera.project_ray_normal(mouse_position)
-
 			var ray_end = ray_origin + ray_direction * 1000
-
-			var query = PhysicsRayQueryParameters3D.create(
-				ray_origin,
-				ray_end
-			)
-
+			var query = PhysicsRayQueryParameters3D.create(ray_origin, ray_end)
 			var result = get_world_3d().direct_space_state.intersect_ray(query)
+			if result.is_empty():
+				return
+			#
+			# SHIFT + Click
+			# → Measure
+			#
+			if Input.is_key_pressed(KEY_SHIFT):
+				if !waiting_for_second_point:
+					measure_start = result.position
+					waiting_for_second_point = true
+					print("Measurement start: ", measure_start)
+				else:
+					measure_end = result.position
+					waiting_for_second_point = false
+					create_measurement()
+				return
+			#
+			# Normal click
+			# → Move player
+			#
+			player.set_target_position(result.position)
 
-			if result:
-				player.set_target_position(result.position)
+
+##
+# Creates a distance measurement line.
+#
+func create_measurement():
+	var distance = measure_start.distance_to(measure_end)
+	print("Distance: ", round(distance * 100) / 100.0, " m")
+	var mesh_instance = MeshInstance3D.new()
+	var mesh = ImmediateMesh.new()
+	mesh.surface_begin(Mesh.PRIMITIVE_LINES)
+	mesh.surface_add_vertex(measure_start + Vector3.UP * 0.2)
+	mesh.surface_add_vertex(measure_end + Vector3.UP * 0.2)
+	mesh.surface_end()
+	mesh_instance.mesh = mesh
+	add_child(mesh_instance)

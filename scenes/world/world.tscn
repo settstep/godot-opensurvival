@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://bxgq4kx6bprsh" path="res://scenes/world/terrain_manager.gd" id="4_6m72w"]
 [ext_resource type="Script" uid="uid://cqd2b821wwv06" path="res://scripts/world/debug_camera.gd" id="4_t5ptc"]
 [ext_resource type="Script" uid="uid://sis3rptfwh1d" path="res://scenes/world/chunk_manager.gd" id="5_v5dby"]
+[ext_resource type="Script" uid="uid://ddyr7g5qapquk" path="res://scripts/world/camera_ego.gd" id="7_bq33v"]
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_grxi1"]
 
@@ -20,9 +21,18 @@ albedo_color = Color(0, 1, 0, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_y48lg"]
 material = SubResource("StandardMaterial3D_1fp7r")
-size = Vector3(2, 2, 2)
+size = Vector3(0.5, 1.5, 0.3)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_p73og"]
+albedo_color = Color(0, 1, 0, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_y48lg"]
+material = SubResource("StandardMaterial3D_p73og")
+radius = 0.15
+height = 0.3
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_p73og"]
+size = Vector3(1, 2, 1)
 
 [sub_resource type="PhysicalSkyMaterial" id="PhysicalSkyMaterial_v5dby"]
 
@@ -62,8 +72,12 @@ shape = SubResource("BoxShape3D_y48lg")
 [node name="Obstacle" type="StaticBody3D" parent="NavigationRegion3D" unique_id=172738154]
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="NavigationRegion3D/Obstacle" unique_id=1735341846]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 1, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0.75, 0)
 mesh = SubResource("BoxMesh_y48lg")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="NavigationRegion3D/Obstacle/MeshInstance3D" unique_id=2049528237]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+mesh = SubResource("SphereMesh_y48lg")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/Obstacle" unique_id=1875590635]
 transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 5, 1, 0)
@@ -83,3 +97,9 @@ script = ExtResource("4_6m72w")
 script = ExtResource("5_v5dby")
 
 [node name="HTTPRequest" type="HTTPRequest" parent="." unique_id=127266594]
+
+[node name="CameraDebug" type="Camera3D" parent="." unique_id=363615102]
+script = ExtResource("4_t5ptc")
+
+[node name="CameraEgo" type="Camera3D" parent="." unique_id=744207795]
+script = ExtResource("7_bq33v")
