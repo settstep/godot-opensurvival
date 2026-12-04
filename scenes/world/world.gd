@@ -8,7 +8,9 @@ extends Node3D
 var measure_start : Vector3
 var measure_end : Vector3
 var waiting_for_second_point := false
-
+var selected_buildings := []
+var editor_buildings := []
+var next_editor_building_id := 1
 
 func _ready() -> void:
 	camera_debug.current = false
@@ -35,6 +37,8 @@ func _unhandled_input(event):
 				camera_debug.current = false
 				camera_ego.current = true
 				print("Ego camera enabled")
+			if event.keycode == KEY_M:
+				merge_selected_buildings()
 	if event is InputEventMouseButton:
 		if event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
 			var camera = get_viewport().get_camera_3d()
@@ -90,6 +94,27 @@ func create_measurement():
 	add_child(mesh_instance)
 
 
+
+##
+# Creates an editor building group
+# from the currently selected buildings.
+#
+func merge_selected_buildings():
+	if selected_buildings.size() < 2:
+		print("Select at least two buildings.")
+		return
+	var editor_building = EditorBuilding.new()
+	editor_building.id = str(next_editor_building_id)
+	next_editor_building_id += 1
+	editor_building.source_buildings = selected_buildings.duplicate()
+	editor_buildings.append(editor_building)
+	print("Created editor building ", editor_building.id)
+	print(editor_building.source_buildings)
+	selected_buildings.clear()
+
+
+
+
 ##
 # Selects a building under the mouse cursor.
 #
@@ -103,4 +128,9 @@ func select_building(
 		return
 	if !collider.has_meta("building_id"):
 		return
-	print("Selected building: ", collider.get_meta("building_id"))
+	var building_id = collider.get_meta("building_id")
+	if selected_buildings.has(building_id):
+		return
+	selected_buildings.append(building_id)
+	print("Selected building: ", building_id)
+	print("Total selected: ", selected_buildings.size())

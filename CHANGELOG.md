@@ -69,7 +69,10 @@ All notable changes to this project will be documented in this file.
 - Building collision meshes
 - Building metadata lookup
 - Interactive building identification
-
+- Multi-building selection
+- EditorBuilding data model
+- Building grouping workflow
+- Building merge operation
 
 ## [0.1.0] - 2026-11-30
 

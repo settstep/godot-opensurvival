@@ -72,12 +72,11 @@ World generation
 Building Editor
 
 - [x] Building selection
-- [ ] Building merging
+- [x] Building merge
 - [ ] Floor definition
 - [ ] Wall editing
 - [ ] Door editing
 - [ ] Window editing
-- [ ] Interior editing
 - [ ] Lighting
 - [ ] Furniture
 
