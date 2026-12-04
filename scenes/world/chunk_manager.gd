@@ -10,6 +10,8 @@ var loaded_chunks: Dictionary = {}
 var current_chunk := Vector2i(-999999, -999999)
 var chunk_nodes: Dictionary = {}
 var current_download_chunk_key := ""
+var building_lookup := {}
+
 
 # for distance measuring in debug mode (ENABLE_DEBUG is TRUE)
 var measure_start : Vector3
@@ -373,6 +375,11 @@ func visualize_building_mesh(
 	if points.size() < 3:
 		return
 	var mesh_instance = MeshInstance3D.new()
+	# save building informations (building ID) for editor selection
+	mesh_instance.set_meta("building_id", building_geometry["id"])
+	mesh_instance.set_meta("building_geometry", building_geometry)
+	building_lookup[building_geometry["id"]] = mesh_instance
+	
 	var surface_tool = SurfaceTool.new()
 	surface_tool.begin(Mesh.PRIMITIVE_TRIANGLES)
 
@@ -420,8 +427,18 @@ func visualize_building_mesh(
 	surface_tool.add_vertex(first_top)
 	surface_tool.generate_normals()
 	mesh_instance.mesh = surface_tool.commit()
+	# add collision mesh
+	var static_body = StaticBody3D.new()
+	var collision = CollisionShape3D.new()
+	var shape = mesh_instance.mesh.create_trimesh_shape()
+	collision.shape = shape
+	static_body.add_child(collision)
+	static_body.add_child(mesh_instance)
+	add_child(static_body)
+	static_body.set_meta("building_id", building_geometry["id"])
+	# add building
 	add_child(mesh_instance)
-	add_building_details(mesh_instance, building_geometry, height)
+	#add_building_details(mesh_instance, building_geometry, height)
 
 
 

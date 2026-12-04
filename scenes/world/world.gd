@@ -61,6 +61,13 @@ func _unhandled_input(event):
 					create_measurement()
 				return
 			#
+			# CTRL + Click
+			# → Select Building
+			#
+			if Input.is_key_pressed(KEY_CTRL):
+				select_building(result)
+				return
+			#
 			# Normal click
 			# → Move player
 			#
@@ -81,3 +88,19 @@ func create_measurement():
 	mesh.surface_end()
 	mesh_instance.mesh = mesh
 	add_child(mesh_instance)
+
+
+##
+# Selects a building under the mouse cursor.
+#
+func select_building(
+	result: Dictionary
+):
+	if !result.has("collider"):
+		return
+	var collider = result.collider
+	if collider == null:
+		return
+	if !collider.has_meta("building_id"):
+		return
+	print("Selected building: ", collider.get_meta("building_id"))
