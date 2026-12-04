@@ -73,12 +73,17 @@ Building Editor
 
 - [x] Building selection
 - [x] Building merge
-- [ ] Floor definition
+- [x] Floor count support
+- [x] Basement support
+- [ ] Building persistence
+- [ ] Floor editing
 - [ ] Wall editing
 - [ ] Door editing
 - [ ] Window editing
 - [ ] Lighting
 - [ ] Furniture
+- [ ] Stairs
+- [ ] Elevators
 
 ## Phase 6
 

@@ -11,6 +11,8 @@ var waiting_for_second_point := false
 var selected_buildings := []
 var editor_buildings := []
 var next_editor_building_id := 1
+var active_editor_building : EditorBuilding
+
 
 func _ready() -> void:
 	camera_debug.current = false
@@ -39,6 +41,18 @@ func _unhandled_input(event):
 				print("Ego camera enabled")
 			if event.keycode == KEY_M:
 				merge_selected_buildings()
+			if event.keycode == KEY_F5:
+				if active_editor_building:
+					active_editor_building.floors += 1
+					print("Floors: ", active_editor_building.floors)
+			if event.keycode == KEY_F6:
+				if active_editor_building:
+					active_editor_building.floors = max(1, active_editor_building.floors - 1)
+					print("Floors: ", active_editor_building.floors)
+			if event.keycode == KEY_B:
+				if active_editor_building:
+					active_editor_building.basement = !active_editor_building.basement
+					print("Basement: ", active_editor_building.basement)
 	if event is InputEventMouseButton:
 		if event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
 			var camera = get_viewport().get_camera_3d()
@@ -107,9 +121,12 @@ func merge_selected_buildings():
 	editor_building.id = str(next_editor_building_id)
 	next_editor_building_id += 1
 	editor_building.source_buildings = selected_buildings.duplicate()
+	editor_building.floors = 1
+	editor_building.basement = false
 	editor_buildings.append(editor_building)
 	print("Created editor building ", editor_building.id)
 	print(editor_building.source_buildings)
+	select_editor_building(editor_building)
 	selected_buildings.clear()
 
 
@@ -134,3 +151,16 @@ func select_building(
 	selected_buildings.append(building_id)
 	print("Selected building: ", building_id)
 	print("Total selected: ", selected_buildings.size())
+
+
+
+
+##
+# Selects an editor building.
+#
+func select_editor_building(
+	editor_building: EditorBuilding
+):
+	active_editor_building = editor_building
+	print("Active editor building: ", editor_building.id)
+	print("Floors: ", editor_building.floors)

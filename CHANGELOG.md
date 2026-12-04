@@ -73,6 +73,11 @@ All notable changes to this project will be documented in this file.
 - EditorBuilding data model
 - Building grouping workflow
 - Building merge operation
+- EditorBuilding floor support
+- Basement support
+- Active editor building selection
+- Interactive floor adjustment
+- Building property editing foundation
 
 ## [0.1.0] - 2026-11-30
 

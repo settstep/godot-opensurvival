@@ -310,3 +310,27 @@ Latitude / Longitude
 → Local World Position
 
 This allows OSM data to be rendered around a local origin while preserving geographic relationships.
+
+
+## Editor Buildings
+
+Editor buildings are user-created abstractions based on one or more source OSM buildings.
+
+An EditorBuilding keeps references to all source OSM building IDs while storing editor-specific properties.
+
+Current properties:
+
+- Editor ID
+- Source OSM building IDs
+- Floor count
+- Basement flag
+
+Future properties:
+
+- Walls
+- Doors
+- Windows
+- Lighting
+- Furniture
+- Stairs
+- Elevators
