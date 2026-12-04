@@ -65,6 +65,10 @@ All notable changes to this project will be documented in this file.
 - Debug door and window generation
 - Ego camera
 - Distance measurement tool
+- Building selection system
+- Building collision meshes
+- Building metadata lookup
+- Interactive building identification
 
 
 ## [0.1.0] - 2026-11-30

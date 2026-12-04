@@ -69,6 +69,18 @@ World generation
 - [ ] Terrain generation
 - [ ] Elevation integration
 
+Building Editor
+
+- [x] Building selection
+- [ ] Building merging
+- [ ] Floor definition
+- [ ] Wall editing
+- [ ] Door editing
+- [ ] Window editing
+- [ ] Interior editing
+- [ ] Lighting
+- [ ] Furniture
+
 ## Phase 6
 
 Networking
